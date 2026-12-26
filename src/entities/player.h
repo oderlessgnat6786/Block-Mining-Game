@@ -14,7 +14,7 @@ private:
 
     sf::Vector2f velocity; // 2d vector representing velocities in x and y axes
 
-    float speed; // set speed (works like the movement in hollow knight with no acceleration shit)
+    float speed; // set speed (works like the movement in hollow knight with no acceleration)
 
     int hp; // player health
 
