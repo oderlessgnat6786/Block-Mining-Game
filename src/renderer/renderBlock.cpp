@@ -13,7 +13,8 @@ void renderBlock(const Block &block, sf::RenderWindow &window, sf::Sprite &block
     sf::Vector2i tileCoords = block.getTileCoords();
     if (!(tileCoords.x == -1 && tileCoords.y == -1))
     {
-        blockSprite.setTextureRect(sf::IntRect({tileCoords.x * Engine_Constants::getTileSize(), tileCoords.y * Engine_Constants::getTileSize()}, {Engine_Constants::getTileSize(), Engine_Constants::getTileSize()}));
+        int gutter = 1.f;
+        blockSprite.setTextureRect(sf::IntRect({tileCoords.x * (Engine_Constants::getTileSize()+gutter), tileCoords.y * (Engine_Constants::getTileSize()+gutter)}, {Engine_Constants::getTileSize(), Engine_Constants::getTileSize()}));
         blockSprite.setPosition({(float)(pos.x * Engine_Constants::getTileSize()), (float)(pos.y * Engine_Constants::getTileSize())});
         window.draw(blockSprite);
     }

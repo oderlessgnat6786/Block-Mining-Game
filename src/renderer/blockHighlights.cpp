@@ -10,6 +10,8 @@ void renderBlockHighlights(sf::RenderWindow& window, sf::Texture& tileset,int st
     sf::Vector2f size({(float)scale,(float)scale});
     sf::Vector2f worldPos({(float)pos.x*scale,(float)pos.y*scale});
 
+    int gutter = 1;
+
     if (stateID == 0){ //draw a black outline
         sf::RectangleShape selectionBox(size);
         selectionBox.setPosition(worldPos);
@@ -20,7 +22,7 @@ void renderBlockHighlights(sf::RenderWindow& window, sf::Texture& tileset,int st
     }else{
         sf::Sprite highlightSprite(tileset);
 
-        highlightSprite.setTextureRect(sf::IntRect({(stateID-1)*scale,0},sf::Vector2i(size)));
+        highlightSprite.setTextureRect(sf::IntRect({(stateID-1)*(scale+1),0},sf::Vector2i(size)));
 
         highlightSprite.setPosition(worldPos);
         window.draw(highlightSprite);
