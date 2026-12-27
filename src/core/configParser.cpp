@@ -35,6 +35,7 @@ void Engine_Constants::load()
             speed = config["Player"]["speed"].value_or(speed);
             jumpPower = config["Player"]["jumpPower"].value_or(jumpPower);
             miningSpeed = config["Player"]["miningSpeed"].value_or(miningSpeed);
+            animFrameRate = config["Player"]["animFrameRate"].value_or(animFrameRate);
 
             TILE_SIZE = config["Window"]["TILE_SIZE"].value_or(TILE_SIZE);
             gameTitle = config["Window"]["gameTitle"].value_or(gameTitle);
@@ -68,6 +69,8 @@ float Engine_Constants::getJumpPower() { return jumpPower; }
 float Engine_Constants::getMiningSpeed(){ return miningSpeed; }
 bool Engine_Constants::getDevMode() { return devMode; }
 unsigned Engine_Constants::getSeed() { return seed; }
+int Engine_Constants::getAnimFrameRate() { return animFrameRate; }
+
 // USER_SETTINGS
 
 void User_Settings::load()

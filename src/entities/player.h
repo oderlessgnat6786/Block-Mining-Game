@@ -24,6 +24,10 @@ private:
 
     float miningSpeed; // mining speed multiplier for block mining
 
+    int animRow;
+    int animFrame;
+    float animFrameTimer;
+
     struct
     {
         bool mining;
@@ -42,6 +46,7 @@ public:
     sf::Vector2f getVelocity();
     sf::Vector2i getMiningTargetPos();
 
+    void updateAnim(float dt);
 
     float getMiningSpeed();
 
@@ -51,7 +56,7 @@ public:
 
     bool isMining();
 
-    
+    sf::Vector2i getAnimationCoordinates();
 
     void mine(sf::Vector2i pos, Chunk &chunk,const BlockRegistry& registry,float dt);
 
