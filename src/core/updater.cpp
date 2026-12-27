@@ -15,5 +15,6 @@ void fixPlayerInVoid(Player& plr, Chunk& chunk){
 
 void update(Player& plr,Chunk& chunk, float dt){
     fixPlayerInVoid(plr,chunk);
+    plr.updateAnim(dt);
     updatePos(plr,chunk,dt);
 }

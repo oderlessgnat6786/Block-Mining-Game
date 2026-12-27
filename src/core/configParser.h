@@ -31,6 +31,7 @@ private:
     inline static float speed = 2;
     inline static float jumpPower = 2;
     inline static float miningSpeed = 35;
+    inline static int animFrameRate = 12; //12 fps
 
     inline static bool devMode = 0;
 
@@ -48,6 +49,7 @@ public:
     static int getOffsetX();
     static int getOffsetY();
     static int getTileSize();
+    static int getAnimFrameRate();
     static const std::string &getGameTitle();
     static float getGravity();
     static float getFallSpeed();

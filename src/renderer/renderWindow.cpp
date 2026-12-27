@@ -63,7 +63,7 @@ void renderWindow(sf::RenderWindow &window, std::atomic<bool> &running, Chunk &c
 
 		renderChunk(chunk, tileset, blockHighlightsTexture, window);
 
-		renderPlayer(window, plr.getPos(), Engine_Constants::getTileSize(), playerSprite);
+		renderPlayer(window, plr.getPos(), Engine_Constants::getTileSize(), playerSprite, plr);
 
 		sf::Vector2f playerCenter = plr.getPos();
 		playerCenter.x += Engine_Constants::getTileSize() / 2.0f;

@@ -21,7 +21,7 @@ void tickGameplay(Player& plr, plrInput& inputData, Chunk& chunk, std::atomic<bo
         input_placeBlock(selectedBlock,chunk,plr,registry,inputData.isRightClicking);
         input_Movement(plr);
         update(plr,chunk,dt);
-
+        
 
         sf::sleep(sf::Time(sf::milliseconds(1)));
     }
