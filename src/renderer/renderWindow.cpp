@@ -14,6 +14,7 @@
 
 void renderWindow(sf::RenderWindow &window, std::atomic<bool> &running, Chunk &chunk, Player &plr)
 {
+	sf::Clock opticBlastTimer;
 	if (!window.setActive(true))
 	{
 
@@ -74,12 +75,13 @@ void renderWindow(sf::RenderWindow &window, std::atomic<bool> &running, Chunk &c
 
 		if (plr.isMining()){
 			float progress = plr.getMiningProgress();
-
 			int state = 1 + (int)(progress*4.95f);
 			renderBlockHighlights(window,blockHighlightsTexture,state,plr.getMiningTargetPos());
+			renderOpticBlast(window,plr,opticBlastTimer.getElapsedTime().asSeconds());
 		}else if (selectedBlock.has_value())
 		{
 			renderBlockHighlights(window, blockHighlightsTexture, 0, selectedBlock.value());
+			
 		}
 
 		window.display();
